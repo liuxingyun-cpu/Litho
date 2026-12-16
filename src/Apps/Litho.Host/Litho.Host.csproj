@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Prism.DryIoc" Version="9.0.537" />
+    <PackageReference Include="Serilog" Version="4.4.2" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.2" />
+    <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Litho.Core\Litho.Core.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Litho.Infrastructure\Litho.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Litho.Motion.Leadshine\Litho.Motion.Leadshine.csproj" />
+    <ProjectReference Include="..\..\Modules\Litho.Modules.Shell\Litho.Modules.Shell.csproj" />
+    <ProjectReference Include="..\..\Modules\Litho.Modules.Motion\Litho.Modules.Motion.csproj" />
+    <ProjectReference Include="..\..\Modules\Litho.Modules.Equipment\Litho.Modules.Equipment.csproj" />
+    <ProjectReference Include="..\..\Modules\Litho.Modules.SecsGem\Litho.Modules.SecsGem.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,47 @@
+<UserControl x:Class="Litho.Modules.Motion.Views.MotionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:prism="http://prismlibrary.com/"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8">
+            <Button Content="初始化控制器" Command="{Binding InitializeCommand}" Margin="2" Padding="10,4"/>
+            <Button Content="全部使能" Command="{Binding EnableAllCommand}" Margin="2" Padding="10,4"/>
+            <Button Content="全部禁用" Command="{Binding DisableAllCommand}" Margin="2" Padding="10,4"/>
+            <Button Content="全部停止" Command="{Binding StopAllCommand}" Margin="2" Padding="10,4"/>
+            <TextBlock Text="{Binding StatusText}" Margin="16,0,0,0" VerticalAlignment="Center" Foreground="#2E7D32"/>
+        </StackPanel>
+
+        <DataGrid ItemsSource="{Binding Axes}" AutoGenerateColumns="False" CanUserAddRows="False"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeaderWidth="0"
+                  IsReadOnly="False" Margin="4">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="轴" Binding="{Binding Name}" IsReadOnly="True" Width="70"/>
+                <DataGridTextColumn Header="角色" Binding="{Binding Role}" IsReadOnly="True" Width="90"/>
+                <DataGridTextColumn Header="状态" Binding="{Binding State}" IsReadOnly="True" Width="90"/>
+                <DataGridTextColumn Header="指令位置" Binding="{Binding CommandPosition, StringFormat={}{0:F3}}" IsReadOnly="True" Width="90"/>
+                <DataGridTextColumn Header="实际位置" Binding="{Binding ActualPosition, StringFormat={}{0:F3}}" IsReadOnly="True" Width="90"/>
+                <DataGridTextColumn Header="速度" Binding="{Binding Velocity, StringFormat={}{0:F2}}" IsReadOnly="True" Width="70"/>
+                <DataGridTextColumn Header="跟随误差" Binding="{Binding FollowingError, StringFormat={}{0:F4}}" IsReadOnly="True" Width="90"/>
+                <DataGridTextColumn Header="目标位置" Binding="{Binding TargetPosition}" Width="80"/>
+                <DataGridTextColumn Header="KffV" Binding="{Binding KffV, StringFormat={}{0:F2}}" Width="60"/>
+                <DataGridTextColumn Header="KffA" Binding="{Binding KffA, StringFormat={}{0:F2}}" Width="60"/>
+                <DataGridTemplateColumn Header="操作" Width="420">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="使能" Command="{Binding EnableCommand}" Margin="1" Padding="6,1"/>
+                                <Button Content="禁用" Command="{Binding DisableCommand}" Margin="1" Padding="6,1"/>
+                                <Button Content="回零" Command="{Binding HomeCommand}" Margin="1" Padding="6,1"/>
+                                <Button Content="Jog-" Command="{Binding JogNegativeCommand}" Margin="1" Padding="6,1"/>
+                                <Button Content="Jog+" Command="{Binding JogPositiveCommand}" Margin="1" Padding="6,1"/>
+                                <Button Content="定位" Command="{Binding MoveCommand}" Margin="1" Padding="6,1"/>
+                                <Button Content="停止" Command="{Binding StopCommand}" Margin="1" Padding="6,1"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

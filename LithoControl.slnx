@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Apps/">
+    <Project Path="src/Apps/Litho.Host/Litho.Host.csproj" />
+    <Project Path="src/Apps/Litho.Simulator/Litho.Simulator.csproj" />
+  </Folder>
+  <Folder Name="/src/Core/">
+    <Project Path="src/Core/Litho.Core/Litho.Core.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="src/Infrastructure/Litho.Infrastructure/Litho.Infrastructure.csproj" />
+    <Project Path="src/Infrastructure/Litho.Motion.Leadshine/Litho.Motion.Leadshine.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/Litho.Modules.Equipment/Litho.Modules.Equipment.csproj" />
+    <Project Path="src/Modules/Litho.Modules.Motion/Litho.Modules.Motion.csproj" />
+    <Project Path="src/Modules/Litho.Modules.SecsGem/Litho.Modules.SecsGem.csproj" />
+    <Project Path="src/Modules/Litho.Modules.Shell/Litho.Modules.Shell.csproj" />
+  </Folder>
+</Solution>
