@@ -4,11 +4,9 @@ using Prism.Navigation.Regions;
 
 namespace Litho.Modules.Shell.ViewModels;
 
-
 public class ShellViewModel : BindableBase
 {
-
-    //≤‚ ‘∫Û
+    //Ã·Ωª≤‚ ‘
     private readonly IRegionManager _regionManager;
 
     public DelegateCommand<string> NavigateCommand { get; }
