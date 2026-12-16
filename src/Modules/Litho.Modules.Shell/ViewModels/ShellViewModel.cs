@@ -3,8 +3,12 @@ using Prism.Mvvm;
 using Prism.Navigation.Regions;
 
 namespace Litho.Modules.Shell.ViewModels;
+
+
 public class ShellViewModel : BindableBase
 {
+
+    //≤‚ ‘∫Û
     private readonly IRegionManager _regionManager;
 
     public DelegateCommand<string> NavigateCommand { get; }
